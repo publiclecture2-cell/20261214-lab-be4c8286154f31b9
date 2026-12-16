@@ -83,12 +83,22 @@ function breakLines(ctx,text,maxWidth) {
   return result;
 }
 function drawText(ctx,layer) {
-  let size=layer.size, lines;
-  for(;;) {
-    ctx.font=layer.weight+' '+size+'px '+fonts[layer.font];
+  const fontAt=size=>layer.weight+' '+size+'px '+fonts[layer.font];
+  let size=layer.size;
+  ctx.font=fontAt(size);
+  let lines=breakLines(ctx,layer.text,layer.w);
+  if(lines.length*size*1.2>layer.h) {
+    let low=layer.h/(1.2*(layer.text.length+1)), high=size;
+    for(let i=0;i<12;i++) {
+      const candidate=(low+high)/2;
+      ctx.font=fontAt(candidate);
+      const trial=breakLines(ctx,layer.text,layer.w);
+      if(trial.length*candidate*1.2<=layer.h) low=candidate;
+      else high=candidate;
+    }
+    size=low;
+    ctx.font=fontAt(size);
     lines=breakLines(ctx,layer.text,layer.w);
-    if(lines.length*size*1.2<=layer.h || size<=5) break;
-    size-=1;
   }
   const x=layer.x+({left:0,center:layer.w/2,right:layer.w})[layer.align];
   ctx.textAlign=layer.align;
