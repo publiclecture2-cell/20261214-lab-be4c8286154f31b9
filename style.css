@@ -1,0 +1,65 @@
+:root {
+  color-scheme: light;
+  --paper: #f7f4eb;
+  --ink: #171614;
+  --muted: #58564f;
+  --line: #c6c0af;
+  --blue: #1727a2;
+  --sans: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --serif: "Noto Serif KR", "Batang", Georgia, serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.65 var(--sans); }
+.shell { max-width: 1470px; margin: auto; padding: 0 clamp(18px, 5vw, 82px) 64px; }
+a { color: inherit; text-underline-offset: .22em; }
+a:hover { color: var(--blue); }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+p { margin: 0; }
+img { display: block; max-width: 100%; }
+.masthead { display: flex; justify-content: space-between; align-items: end; gap: 16px; padding: 22px 0 13px; border-bottom: 3px solid var(--ink); }
+.brand { font-size: clamp(3.3rem, 9vw, 8rem); font-weight: 900; letter-spacing: -.105em; line-height: .98; text-decoration: none; }
+nav { display: flex; gap: clamp(12px, 3vw, 34px); flex-wrap: wrap; font-weight: 750; }
+nav a { text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+.cover { margin: clamp(24px, 4vw, 52px) 0 clamp(42px, 6vw, 82px); }
+.cover-link { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); border: 1px solid var(--ink); color: var(--ink); text-decoration: none; }
+.cover-link:hover { color: var(--ink); }
+.cover-text { display: flex; flex-direction: column; justify-content: center; align-items: start; padding: clamp(20px, 3.4vw, 54px); background: #edcb47; }
+.label { border-bottom: 1px solid currentColor; padding-bottom: 6px; font-size: .85rem; font-weight: 850; }
+.cover h2 { margin: 16px 0 12px; font-size: clamp(2rem, 4vw, 4.25rem); line-height: 1.12; letter-spacing: -.07em; text-wrap: balance; }
+.cover-text > p:nth-of-type(2) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.action { margin-top: 18px; font-weight: 850; }
+.cover-link:hover .action { text-decoration: underline; }
+.cover figure { margin: 0; position: relative; min-width: 0; background: var(--blue); }
+.cover img { width: 100%; height: 100%; object-fit: cover; }
+.cover figcaption { position: absolute; right: 8px; bottom: 8px; background: var(--paper); padding: 2px 6px; font-size: .75rem; }
+.listing { border-top: 2px solid var(--ink); }
+.listing h2 { margin: 10px 0; font-size: clamp(1.5rem, 3vw, 2.6rem); letter-spacing: -.06em; }
+.stories { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 4vw, 50px); }
+.story { padding-bottom: 15px; border-bottom: 1px solid var(--line); }
+.story h3 { margin: 3px 0 9px; font-size: clamp(1.15rem, 2vw, 1.6rem); line-height: 1.35; }
+.article { max-width: 69ch; margin: clamp(32px, 6vw, 72px) auto 0; font: clamp(1rem, 3vw, 1.16rem)/1.85 var(--serif); }
+.article h1, .article h2, .briefs h1 { font-family: var(--sans); letter-spacing: -.055em; }
+.article h1, .briefs h1 { margin: 0 0 20px; font-size: clamp(2.1rem, 5vw, 4.6rem); line-height: 1.14; }
+.article h2 { margin: 1.6em 0 .35em; font-size: clamp(1.28rem, 3vw, 1.7rem); line-height: 1.38; }
+.article p { margin: .95em 0; }
+.lead { font-weight: 700; }
+.article figure { margin: 1.5em 0; }
+.article figure img { width: 100%; }
+.article figcaption, .reference { color: var(--muted); font: .88em/1.65 var(--sans); }
+.chart-values { display: flex; justify-content: space-around; margin-bottom: 8px; font: .87em/1.5 var(--sans); }
+.briefs { margin-top: clamp(28px, 5vw, 65px); }
+.briefs section { margin-top: 32px; border-top: 1px solid var(--line); }
+.briefs section p { margin: .5em 0; }
+.scroll { overflow: auto; margin-top: 12px; }
+table { border-collapse: collapse; min-width: 700px; width: 100%; }
+th, td { text-align: left; border-bottom: 1px solid var(--line); padding: 10px; vertical-align: top; }
+th { border-top: 2px solid var(--ink); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 760px) {
+  .masthead { align-items: start; flex-direction: column; }
+  .cover-link, .stories { grid-template-columns: 1fr; }
+  .cover figure { order: -1; }
+  .cover img { aspect-ratio: 3 / 2; max-height: 390px; }
+  .cover-text { padding: 22px; }
+}
