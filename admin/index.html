@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>카드뉴스 편집기 | 동네일보</title><link rel="stylesheet" href="/admin/editor.css"><script defer src="/admin/editor.js"></script></head>
+<body><main>
+<header><div><a href="/">동네일보</a><h1>카드뉴스 편집기</h1></div><button id="logout">로그아웃</button></header>
+<div class="bar"><button id="restore">기존 카드뉴스 불러오기</button><button id="new">새 카드 4장</button><button id="undo" disabled>되돌리기</button><button id="save" class="primary">저장</button><button id="delete">저장본 삭제</button></div>
+<div class="metadata"><label>기사 제목<input id="title" maxlength="500"></label><label>원문 주소<input id="url" type="url" maxlength="1500" placeholder="https://"></label></div>
+<p id="status" role="status"></p>
+<div class="editor">
+<section aria-label="미리보기">
+<div class="bar" id="cards" aria-label="카드 선택"></div>
+<div id="stage"><canvas id="preview" width="1080" height="1350" aria-label="카드 미리보기"></canvas><div id="selection" hidden><span id="move" aria-label="레이어 이동"></span><span id="resize" aria-label="레이어 크기 조절"></span></div></div>
+<div class="bar"><button id="earlier">앞으로 이동</button><button id="later">뒤로 이동</button><button id="png" class="primary">이 카드 PNG</button></div>
+<p class="hint">인스타그램 피드 · 1080 × 1350 px</p>
+</section>
+<aside>
+<label>카드 배경색 <input id="background" type="color"></label>
+<div class="bar"><button id="add-text">글자 추가</button><label class="upload">이미지 올리기<input id="add-image" type="file" accept="image/png,image/jpeg,image/webp"></label></div>
+<label class="upload">합쳐진 PNG를 바탕으로 열기<input id="flat" type="file" accept="image/png"></label>
+<p id="flat-help" class="hint">합쳐진 PNG의 기존 문구는 이미지에 포함됩니다. 기존 문구를 바꾸려면 새 카드에 배경과 글자 상자를 각각 추가하여 편집 가능한 원본을 만드세요.</p>
+<label>레이어 <select id="layer"></select></label>
+<div id="text-fields" hidden>
+<label>문구<textarea id="text" rows="4" maxlength="2000"></textarea></label>
+<label>글꼴<select id="font"><option value="sans-serif">고딕</option><option value="serif">명조</option><option value="monospace">고정폭</option></select></label>
+<label>글자 크기<input id="size" type="number" min="16" max="220"></label>
+<label>글자색<input id="color" type="color"></label>
+<label>굵기<select id="weight"><option value="400">보통</option><option value="700">굵게</option><option value="900">아주 굵게</option></select></label>
+<label>정렬<select id="align"><option value="left">왼쪽</option><option value="center">가운데</option><option value="right">오른쪽</option></select></label>
+</div>
+<label class="upload" id="replace-label" hidden>선택 이미지 교체<input id="replace-image" type="file" accept="image/png,image/jpeg,image/webp"></label>
+<div class="bar"><button id="remove-layer">선택 레이어 삭제</button></div>
+<p class="hint">미리보기에서 요소를 누른 뒤 테두리를 끌어 이동하세요. 오른쪽 아래 손잡이로 크기를 조절합니다.</p>
+</aside></div>
+</main></body></html>

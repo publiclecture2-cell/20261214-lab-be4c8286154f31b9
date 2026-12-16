@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>동네일보 뉴스룸</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #f7f4eb;
+  --ink: #171614;
+  --muted: #58564f;
+  --line: #c6c0af;
+  --blue: #1727a2;
+  --display: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --reading: "Noto Serif KR", "Batang", Georgia, serif;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 24px; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.65 var(--display); }
+[hidden] { display: none !important; }
+main { max-width: 1470px; margin: auto; padding: 0 clamp(18px, 5vw, 82px) 64px; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .24em; }
+a:hover { color: var(--blue); }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+p { margin: 0; }
+small, time, #test { color: var(--muted); }
+header { border-bottom: 3px solid var(--ink); }
+.masthead { display: flex; justify-content: space-between; align-items: end; gap: 18px; padding: 22px 0 11px; }
+h1 { margin: 0; font-size: clamp(3.3rem, 9vw, 8rem); line-height: .98; font-weight: 900; letter-spacing: -.105em; }
+.masthead nav { display: flex; gap: clamp(14px, 2vw, 34px); flex-wrap: wrap; padding: 0 0 2px; font-weight: 750; }
+.masthead a { text-decoration: none; }
+.masthead a:hover { text-decoration: underline; }
+.toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--ink); font-size: .9rem; }
+.toolbar > div { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+#next { font-weight: 750; }
+#status:not(:empty) { margin-top: 12px; }
+button { background: var(--ink); color: white; border: 1px solid var(--ink); border-radius: 0; font: inherit; font-weight: 750; padding: 7px 13px; cursor: pointer; }
+button:hover:not(:disabled) { background: var(--blue); border-color: var(--blue); }
+button:disabled { opacity: .55; cursor: default; }
+#check { flex: none; min-height: 42px; }
+.cover { margin: clamp(24px, 4vw, 52px) 0 clamp(42px, 6vw, 82px); }
+.cover-link { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); min-height: 360px; text-decoration: none; border: 1px solid var(--ink); color: var(--ink); }
+.cover-link:hover, .cover-link:focus-visible { color: var(--ink); }
+.cover-text { display: flex; flex-direction: column; justify-content: center; align-items: start; padding: clamp(20px, 3.4vw, 54px); background: #edcb47; }
+.cover-label { font-size: .84rem; font-weight: 850; padding-bottom: 7px; border-bottom: 1px solid currentColor; }
+.cover h2 { margin: 20px 0 14px; padding: 0; border: none; font-size: clamp(2rem, 4vw, 4.25rem); line-height: 1.09; letter-spacing: -.075em; text-wrap: balance; }
+#cover-lead { line-height: 1.65; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.cover-action { margin-top: 20px; font-weight: 850; }
+.cover-link:hover .cover-action { text-decoration: underline; }
+.cover figure { margin: 0; display: grid; position: relative; background: var(--blue); min-width: 0; }
+.cover img { width: 100%; height: 100%; max-height: 580px; min-height: 100%; display: block; object-fit: cover; }
+.cover-credit { position: absolute; right: 8px; bottom: 8px; background: var(--paper); color: var(--ink); padding: 2px 6px; font-size: .7rem; }
+.cover-link.no-cover { grid-template-columns: 1fr; min-height: auto; }
+section { min-width: 0; }
+section > h2 { margin: 0 0 10px; padding-top: 12px; border-top: 2px solid var(--ink); font-size: clamp(1.5rem, 3vw, 2.6rem); font-weight: 900; line-height: 1.25; letter-spacing: -.07em; }
+section > p:not(:empty) { margin-bottom: 10px; }
+.workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); margin: clamp(32px, 6vw, 74px) 0; }
+.sources { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); }
+details, .journal { padding: 12px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+summary { cursor: pointer; font-weight: 780; }
+summary:hover { color: var(--blue); }
+.failure, #status[data-error] { color: #982216; }
+ol, ul { padding-left: 24px; }
+li + li { margin-top: 8px; }
+li small { display: inline-block; }
+#test { margin-top: 30px; font-size: .85rem; }
+.draft summary small { font-weight: 500; }
+.draft p { margin-block: 12px; }
+.draft summary button { margin: 5px 0 5px 8px; padding: 4px 8px; font-size: .8rem; }
+.draft-tools { display: inline-block; margin-left: 8px; font-size: .86rem; }
+.planning > summary { padding: 6px 0; font-size: clamp(1.2rem, 2.4vw, 2rem); line-height: 1.42; letter-spacing: -.04em; }
+.planning .article-body { max-width: 68ch; margin: 26px auto; font: clamp(1rem, 3.6vw, 1.125rem)/1.85 var(--reading); }
+.planning p { margin: .95em 0; }
+.planning h3 { margin: 1.6em 0 .35em; line-height: 1.4; font-family: var(--display); letter-spacing: -.04em; }
+.planning .lead { font-weight: 700; }
+.planning figure { margin: 1.25em 0; }
+.planning figure img { display: block; width: 100%; height: auto; }
+.planning figcaption, .planning .reference { color: var(--muted); font: .88em/1.6 var(--display); }
+.chart-values { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 0 6.67%; text-align: center; font-size: .86em; }
+@media (max-width: 760px) {
+  .masthead { align-items: start; flex-direction: column; gap: 14px; }
+  .masthead nav { font-size: .9rem; }
+  .cover-link { grid-template-columns: 1fr; }
+  .cover figure { order: -1; }
+  .cover img { aspect-ratio: 3 / 2; max-height: 390px; }
+  .cover-text { padding: 22px; }
+  .cover h2 { margin-top: 12px; }
+  .workspace, .sources { grid-template-columns: 1fr; }
+}
+@media (max-width: 370px) {
+  .masthead nav { gap: 10px; }
+  .toolbar { align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="masthead">
+<h1>동네일보</h1>
+<nav aria-label="뉴스룸 빠른 이동">
+<a href="#planning-title">기획기사</a>
+<a href="#draft-title">기사 초안</a>
+<a href="#new-title">새 글 기록</a>
+<a href="#social-title">취재 출처</a>
+<a href="/admin">카드뉴스 관리자</a>
+<a href="https://youngnews.gltr-ous.us/">공개 홈페이지</a>
+</nav>
+</div>
+</header>
+<div class="toolbar">
+<div><p id="next">다음 확인 시각을 불러오는 중입니다.</p><small id="last"></small></div>
+<button id="check" type="button">지금 확인</button>
+</div>
+<p id="status" role="status"></p>
+<section class="cover" id="cover" aria-labelledby="cover-title" hidden>
+<a class="cover-link" id="cover-link" href="#planning-title">
+<div class="cover-text">
+<span class="cover-label">기획기사</span>
+<h2 id="cover-title"></h2>
+<p id="cover-lead"></p>
+<span class="cover-action">기사 읽기 →</span>
+</div>
+<figure id="cover-figure" hidden>
+<img src="/assets/food-prices-cover.png" alt="푸른 배경에 나란히 놓인 배추와 한 끼 식사">
+<figcaption class="cover-credit">AI 생성 삽화</figcaption>
+</figure>
+</a>
+</section>
+<section aria-labelledby="planning-title">
+<h2 id="planning-title">기획기사</h2>
+<p id="planning-status" role="status">기획기사 목록을 불러오는 중입니다.</p>
+<div id="planning-articles"></div>
+</section>
+<div class="workspace">
+<section aria-labelledby="draft-title">
+<h2 id="draft-title">기사 초안</h2>
+<p id="draft-status" role="status">초안 목록을 불러오는 중입니다.</p>
+<div id="drafts"></div>
+</section>
+<section aria-labelledby="new-title">
+<h2 id="new-title">새 글 기록</h2>
+<div class="journal" id="journal"></div>
+</section>
+</div>
+<div class="sources">
+<section aria-labelledby="social-title">
+<h2 id="social-title">소셜·블로그</h2>
+<div id="social"></div>
+</section>
+<section aria-labelledby="press-title">
+<h2 id="press-title">보도자료·공시</h2>
+<div id="press"></div>
+</section>
+</div>
+<p id="test"></p>
+</main>
+<script>
+const find = id => document.getElementById(id);
+const format = new Intl.DateTimeFormat('ko-KR', {
+  timeZone: 'Asia/Seoul', dateStyle: 'medium', timeStyle: 'short',
+});
+const date = value => value.length === 10 ? value : format.format(new Date(value)) + ' KST';
+const planningBySource = new Map();
+const illustratedArticle = '44b1360f5fe329f1880be70a';
+
+function addList(parent, rows) {
+  const list = document.createElement('ol');
+  for (const row of rows) {
+    const item = list.appendChild(document.createElement('li'));
+    const link = item.appendChild(document.createElement('a'));
+    if (row.url.startsWith('https://')) link.href = row.url;
+    link.textContent = row.title;
+    const description = item.appendChild(document.createElement('small'));
+    description.textContent = ' · ' + [row.source, date(row.published)].filter(Boolean).join(' · ');
+    const article = planningBySource.get(row.url);
+    if (article) addPlanningLink(item, article.id);
+  }
+  parent.append(list);
+}
+
+function showStatus(message, error) {
+  find('status').textContent = message;
+  find('status').toggleAttribute('data-error', Boolean(error));
+}
+
+async function refresh() {
+  const response = await fetch('/api/newsroom');
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error);
+  find('next').textContent = '다음 확인 ' + date(data.next_check);
+  find('last').textContent = data.checked_at ? '마지막 확인 ' + date(data.checked_at) : '';
+  find('journal').replaceChildren();
+  if (data.recent.length) addList(find('journal'), data.recent);
+  else find('journal').textContent = '첫 목록 저장 이후 기록된 새 글이 없습니다.';
+
+  const opened = new Set(Array.from(document.querySelectorAll('details[open]'), card => card.dataset.name));
+  find('social').replaceChildren();
+  find('press').replaceChildren();
+  for (const [name, source] of Object.entries(data.sources)) {
+    const card = document.createElement('details');
+    card.dataset.name = name;
+    card.open = opened.has(name);
+    const heading = card.appendChild(document.createElement('summary'));
+    heading.textContent = name + (source.error ? ' · 확인 실패' : ' · ' + source.items.length + '건');
+    heading.classList.toggle('failure', Boolean(source.error));
+    if (source.error) {
+      const error = card.appendChild(document.createElement('p'));
+      error.textContent = source.error + (source.last_success ? ' · 이전 목록을 표시합니다.' : '');
+    }
+    if (source.items.length) addList(card, source.items);
+    (source.group === '소셜·블로그' ? find('social') : find('press')).append(card);
+  }
+  if (data.verification?.passed) {
+    const {attempts, recorded} = data.verification;
+    find('test').textContent = '중복 기록 시험 통과 · 같은 시험 게시물 ' + attempts +
+      '회 확인, ' + recorded + '건 기록';
+  }
+  if (data.error) showStatus(data.error, true);
+  return data;
+}
+
+find('check').addEventListener('click', async () => {
+  find('check').disabled = true;
+  showStatus('두 목록의 공개 출처를 확인하고 있습니다.');
+  try {
+    const response = await fetch('/api/check', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error);
+    const data = await refresh();
+    const failures = Object.values(data.sources).filter(source => source.error).length;
+    showStatus('확인 완료 · 새 글 ' + data.new_count + '건 · 확인 실패 ' + failures + '곳');
+  } catch (error) {
+    showStatus(error.message, true);
+  } finally {
+    find('check').disabled = false;
+  }
+});
+function refreshPeriodically() {
+  if (!find('check').disabled) refresh().catch(error => showStatus(error.message, true));
+}
+function appendDraft(draft) {
+  const card = document.createElement('details');
+  card.className = 'draft';
+  card.dataset.id = draft.id;
+  const heading = card.appendChild(document.createElement('summary'));
+  heading.textContent = draft.title;
+  if (draft.practice) {
+    heading.appendChild(document.createElement('small')).textContent = ' · 연습용';
+  }
+  const button = heading.appendChild(document.createElement('button'));
+  button.type = 'button';
+  button.textContent = '이 기사 심층기획';
+  const state = heading.appendChild(document.createElement('span'));
+  state.className = 'draft-tools';
+  state.setAttribute('role', 'status');
+  button.addEventListener('click', async event => {
+    event.preventDefault();
+    event.stopPropagation();
+    button.disabled = true;
+    state.textContent = '취재 중';
+    try {
+      const response = await fetch('/api/planning/' + draft.id, {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+      });
+      const job = await response.json();
+      if (!response.ok) throw new Error(job.error);
+      showJob(job);
+      await refreshPlanning();
+    } catch (error) {
+      state.textContent = error.message;
+      button.disabled = false;
+    }
+  });
+  card.appendChild(document.createElement('small')).textContent =
+    draft.publisher + ' · 공개일 ' + draft.published;
+  for (const paragraph of draft.paragraphs) {
+    card.appendChild(document.createElement('p')).textContent = paragraph;
+  }
+  const original = card.appendChild(document.createElement('a'));
+  if (draft.url.startsWith('https://')) original.href = draft.url;
+  original.textContent = '원문 열기';
+  card.appendChild(document.createElement('h3')).textContent = '추가 취재 질문';
+  const questions = card.appendChild(document.createElement('ol'));
+  for (const question of draft.questions) {
+    questions.appendChild(document.createElement('li')).textContent = question;
+  }
+  find('drafts').append(card);
+}
+async function refreshDrafts() {
+  try {
+    const response = await fetch('/api/article-drafts');
+    if (!response.ok) throw new Error('초안 목록을 불러오지 못했습니다.');
+    const data = await response.json();
+    const shown = new Set(Array.from(find('drafts').children, card => card.dataset.id));
+    for (const draft of data.drafts) {
+      if (!shown.has(draft.id)) appendDraft(draft);
+    }
+    const message = data.drafts.length ? '' : '저장된 초안이 없습니다.';
+    if (find('draft-status').textContent !== message) find('draft-status').textContent = message;
+    for (const job of planningJobs) showJob(job);
+  } catch (error) {
+    find('draft-status').textContent = error.message;
+  }
+}
+function appendText(parent, tag, text, className) {
+  const element = parent.appendChild(document.createElement(tag));
+  element.textContent = text;
+  if (className) element.className = className;
+  return element;
+}
+function addSource(parent, source) {
+  const link = appendText(parent, 'a', source.label);
+  if (source.url.startsWith('https://')) link.href = source.url;
+}
+function addPlanningLink(parent, id) {
+  const link = appendText(parent, 'a', '기획기사 읽기', 'draft-tools');
+  link.href = '#planning-' + id;
+  link.addEventListener('click', () => {
+    const card = find('planning-' + id);
+    if (card) card.open = true;
+  });
+}
+let planningJobs = [];
+function showJob(job) {
+  const card = Array.from(find('drafts').children).find(item => item.dataset.id === job.id);
+  if (!card) return;
+  const button = card.querySelector('summary button');
+  const state = card.querySelector('span.draft-tools');
+  button.disabled = job.status !== 'failed';
+  if (state.dataset.status === job.status) return;
+  state.dataset.status = job.status;
+  state.replaceChildren();
+  if (job.status === 'done') addPlanningLink(state, job.id);
+  else state.textContent = job.status === 'failed' ? job.message : '취재 중';
+}
+function appendPlanning(article) {
+  const card = document.createElement('details');
+  card.id = 'planning-' + article.id;
+  card.className = 'planning';
+  appendText(card, 'summary', article.title);
+  const body = card.appendChild(document.createElement('article'));
+  body.className = 'article-body';
+  appendText(body, 'p', article.lead, 'lead');
+  const sources = new Map(article.sources.map(source => [source.url, source]));
+  if (article.chart) {
+    const chart = article.chart;
+    const figure = body.appendChild(document.createElement('figure'));
+    appendText(figure, 'figcaption', chart.caption + ' (' + chart.unit + ')');
+    const image = figure.appendChild(document.createElement('img'));
+    image.src = chart.image;
+    image.alt = chart.points.map(point => point.label + ' ' + point.value).join(', ') + ' (' + chart.unit + ')';
+    const labels = figure.appendChild(document.createElement('div'));
+    labels.className = 'chart-values';
+    for (const point of chart.points) appendText(labels, 'span', point.label + ' · ' + point.value);
+    const caption = appendText(figure, 'p', '그래프 출처 ', 'reference');
+    for (const url of chart.links) {
+      if (sources.has(url)) {
+        addSource(caption, sources.get(url));
+        caption.append(' ');
+      }
+    }
+  }
+  for (const section of article.sections) {
+    appendText(body, 'h3', section.heading);
+    for (const paragraph of section.paragraphs) appendText(body, 'p', paragraph);
+    if (section.links.length) {
+      const references = appendText(body, 'p', '근거 ', 'reference');
+      for (const url of section.links) {
+        if (sources.has(url)) {
+          addSource(references, sources.get(url));
+          references.append(' ');
+        }
+      }
+    }
+  }
+  appendText(body, 'h3', '원문과 추가 자료');
+  const references = body.appendChild(document.createElement('ul'));
+  for (const source of article.sources) addSource(references.appendChild(document.createElement('li')), source);
+  appendText(body, 'h3', '더 확인할 질문');
+  const questions = body.appendChild(document.createElement('ol'));
+  for (const question of article.questions) appendText(questions, 'li', question);
+  if (article.visual_note) appendText(body, 'p', article.visual_note, 'reference');
+  find('planning-articles').append(card);
+  if (location.hash === '#' + card.id) card.open = true;
+}
+function renderCover(article) {
+  if (!article) return;
+  const link = find('cover-link');
+  const target = 'planning-' + article.id;
+  if (link.dataset.target === target) return;
+  link.dataset.target = target;
+  link.href = '#' + target;
+  link.onclick = () => { find(target).open = true; };
+  find('cover-title').textContent = article.title;
+  find('cover-lead').textContent = article.lead;
+  const hasIllustration = article.id === illustratedArticle;
+  find('cover-figure').hidden = !hasIllustration;
+  link.classList.toggle('no-cover', !hasIllustration);
+  find('cover').hidden = false;
+}
+async function refreshPlanning() {
+  try {
+    const response = await fetch('/api/planning');
+    if (!response.ok) throw new Error('기획기사 목록을 불러오지 못했습니다.');
+    const data = await response.json();
+    for (const article of data.articles) {
+      planningBySource.set(article.url, article);
+      if (!find('planning-' + article.id)) appendPlanning(article);
+    }
+    renderCover(data.articles.find(article => article.id === illustratedArticle) || data.articles[0]);
+    planningJobs = data.jobs;
+    for (const job of planningJobs) showJob(job);
+    const active = planningJobs.filter(job => ['queued', 'running'].includes(job.status)).length;
+    const message = active ? '취재 중 ' + active + '건' : (data.articles.length ? '' : '아직 저장된 기획기사가 없습니다.');
+    if (find('planning-status').textContent !== message) find('planning-status').textContent = message;
+  } catch (error) {
+    find('planning-status').textContent = error.message;
+  }
+}
+refreshPeriodically();
+setInterval(refreshPeriodically, 60000);
+refreshDrafts();
+setInterval(refreshDrafts, 5000);
+refreshPlanning();
+setInterval(refreshPlanning, 3000);
+</script>
+</body>
+</html>

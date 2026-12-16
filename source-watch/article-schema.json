@@ -1,0 +1,14 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["decision", "reason", "title", "publisher", "published", "paragraphs", "questions"],
+  "properties": {
+    "decision": {"type": "string", "enum": ["draft", "skip", "unavailable"]},
+    "reason": {"type": "string"},
+    "title": {"type": "string"},
+    "publisher": {"type": "string"},
+    "published": {"type": "string"},
+    "paragraphs": {"type": "array", "items": {"type": "string"}},
+    "questions": {"type": "array", "items": {"type": "string"}}
+  }
+}

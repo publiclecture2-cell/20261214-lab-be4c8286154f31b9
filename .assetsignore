@@ -1,0 +1,6 @@
+.git/
+.gitignore
+.assetsignore
+newsroom-worker/
+source-watch/
+.youngnews-admin-password

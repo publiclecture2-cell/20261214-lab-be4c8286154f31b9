@@ -1,0 +1,14 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["title","lead","sections","sources","questions","visual_note","chart"],
+  "properties": {
+    "title": {"type":"string"},
+    "lead": {"type":"string"},
+    "sections": {"type":"array","items":{"type":"object","additionalProperties":false,"required":["heading","paragraphs","links"],"properties":{"heading":{"type":"string"},"paragraphs":{"type":"array","items":{"type":"string"}},"links":{"type":"array","items":{"type":"string"}}}}},
+    "sources": {"type":"array","items":{"type":"object","additionalProperties":false,"required":["label","url"],"properties":{"label":{"type":"string"},"url":{"type":"string"}}}},
+    "questions": {"type":"array","items":{"type":"string"}},
+    "visual_note": {"type":"string"},
+    "chart": {"type":"object","additionalProperties":false,"required":["caption","unit","points","links"],"properties":{"caption":{"type":"string"},"unit":{"type":"string"},"points":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["label","value"],"properties":{"label":{"type":"string"},"value":{"type":"number"}}}},"links":{"type":"array","items":{"type":"string"}}}}
+  }
+}

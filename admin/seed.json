@@ -1,0 +1,199 @@
+{
+  "cards": [
+    [
+      {
+        "key": "분류",
+        "text": "경향신문 보도 요약",
+        "x": 78,
+        "y": 98,
+        "w": 924,
+        "size": 43,
+        "color": "#ffc77e",
+        "weight": 700,
+        "align": "left"
+      },
+      {
+        "key": "제목",
+        "text": "국정 지지율 20%대\n여당의 엇갈린 대응",
+        "x": 106,
+        "y": 251,
+        "w": 899,
+        "size": 101,
+        "color": "#ffda91",
+        "weight": 700,
+        "align": "center"
+      },
+      {
+        "key": "본문",
+        "text": "경향신문 보도 · 2026년 12월 16일",
+        "x": 78,
+        "y": 530,
+        "w": 924,
+        "size": 56,
+        "color": "#fff8ed",
+        "weight": 400,
+        "align": "left"
+      },
+      {
+        "key": "표시",
+        "text": "AI 삽화",
+        "x": 78,
+        "y": 1800,
+        "w": 922,
+        "size": 36,
+        "color": "#ffc77e",
+        "weight": 700,
+        "align": "left"
+      }
+    ],
+    [
+      {
+        "key": "분류",
+        "text": "경향신문 보도 요약",
+        "x": 78,
+        "y": 98,
+        "w": 924,
+        "size": 43,
+        "color": "#ffc77e",
+        "weight": 700,
+        "align": "left"
+      },
+      {
+        "key": "제목",
+        "text": "국정 지지율\n20%대 진입",
+        "x": 78,
+        "y": 209,
+        "w": 924,
+        "size": 105,
+        "color": "#fff8ed",
+        "weight": 900,
+        "align": "left"
+      },
+      {
+        "key": "본문",
+        "text": "경향신문은 탄핵소추 과정과 장관 임명 논란, 여당 지도부에 대한 불신을 배경으로 짚었다.",
+        "x": 78,
+        "y": 530,
+        "w": 924,
+        "size": 56,
+        "color": "#fff8ed",
+        "weight": 400,
+        "align": "left"
+      },
+      {
+        "key": "표시",
+        "text": "AI 삽화",
+        "x": 78,
+        "y": 1800,
+        "w": 922,
+        "size": 36,
+        "color": "#ffc77e",
+        "weight": 700,
+        "align": "left"
+      }
+    ],
+    [
+      {
+        "key": "분류",
+        "text": "경향신문 보도 요약",
+        "x": 78,
+        "y": 98,
+        "w": 924,
+        "size": 43,
+        "color": "#ffc77e",
+        "weight": 700,
+        "align": "left"
+      },
+      {
+        "key": "제목",
+        "text": "탄핵소추 설명회\n보도를 둘러싼 공방",
+        "x": 78,
+        "y": 209,
+        "w": 924,
+        "size": 105,
+        "color": "#fff8ed",
+        "weight": 900,
+        "align": "left"
+      },
+      {
+        "key": "본문",
+        "text": "12월 15일 외신 설명회 다음 날, 노종면 의원은 외신 기자의 질문을 국내 언론이 부풀렸다고 비판했다.",
+        "x": 78,
+        "y": 530,
+        "w": 924,
+        "size": 56,
+        "color": "#fff8ed",
+        "weight": 400,
+        "align": "left"
+      },
+      {
+        "key": "표시",
+        "text": "AI 삽화",
+        "x": 78,
+        "y": 1800,
+        "w": 922,
+        "size": 36,
+        "color": "#ffc77e",
+        "weight": 700,
+        "align": "left"
+      }
+    ],
+    [
+      {
+        "key": "분류",
+        "text": "경향신문 보도 요약",
+        "x": 78,
+        "y": 98,
+        "w": 924,
+        "size": 43,
+        "color": "#ffc77e",
+        "weight": 700,
+        "align": "left"
+      },
+      {
+        "key": "제목",
+        "text": "홍보 강화에\n당내 이견",
+        "x": 78,
+        "y": 209,
+        "w": 924,
+        "size": 105,
+        "color": "#fff8ed",
+        "weight": 900,
+        "align": "left"
+      },
+      {
+        "key": "본문",
+        "text": "일부 의원은 홍보 부족을 원인으로 봤다. 다른 의원들은 민생 현안에 집중하고 지도부가 대안을 내야 한다고 지적했다.",
+        "x": 78,
+        "y": 530,
+        "w": 924,
+        "size": 56,
+        "color": "#fff8ed",
+        "weight": 400,
+        "align": "left"
+      },
+      {
+        "key": "표시",
+        "text": "AI 삽화",
+        "x": 78,
+        "y": 1800,
+        "w": 922,
+        "size": 36,
+        "color": "#ffc77e",
+        "weight": 700,
+        "align": "left"
+      },
+      {
+        "key": "출처",
+        "text": "원문 · 경향신문 (2026.12.16)\n20%대 지지율에도 민심 진단 못하는 ‘고장난 여당’…당내서도 “망해가고 있다”\nhttps://n.news.naver.com/article/032/0003489450?cds=news_media_pc",
+        "x": 78,
+        "y": 1440,
+        "w": 924,
+        "size": 38,
+        "color": "#fff8ed",
+        "weight": 400,
+        "align": "left"
+      }
+    ]
+  ]
+}

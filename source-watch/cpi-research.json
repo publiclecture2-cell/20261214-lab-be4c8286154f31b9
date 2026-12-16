@@ -1,0 +1,16 @@
+{
+  "original": "https://www.korea.kr/briefing/policyBriefingView.do?newsId=156791883",
+  "sources": [
+    {"label":"국가데이터처 11월 소비자물가동향 브리핑","url":"https://www.korea.kr/briefing/policyBriefingView.do?newsId=156791883","notes":"2026-12-02 공개. 전국 CPI 120.40(2020=100), 전월비 -0.3%, 전년동월비 2.7%(10월 2.8%). 전년 동월비 식료품·에너지 제외 2.9%, 생활물가 2.3%, 신선식품 -7.4%, 외식 3.0%, 공업제품 4.2%, 서비스 2.7%. 이두원 경제동향통계심의관은 기상 여건과 출하 증가, 할인행사로 농축수산물 하락 폭이 커졌고 석유류 기저효과로 석유류 상승 폭이 축소됐다고 설명. 외식 오름폭의 요인으로 재료비·운영비를 설명."},
+    {"label":"재정경제부 11월 소비자물가지수 영문 자료","url":"https://english.mofe.go.kr/pc/selectTbPressCenterDtl.do?boardCd=N0001&seq=6544","notes":"2026-12-02 공개. 전국 CPI 120.40(2020=100), 전월비 -0.3%, 전년 동월비 +2.7% 교차 확인. 같은 국가데이터처 통계를 사용하는 자료."},
+    {"label":"한국은행 경기본부 2026년 12월 경기지역 실물경제 동향","url":"https://www.bok.or.kr/portal/bbs/P0000720/view.do?menuNo=200558&nttId=11067549&pageIndex=1","notes":"첨부 보고서 12쪽 물가 표. 소비자물가 전년동월비 전국 2026년 10월 2.8%, 11월 2.7%, 경기 10월 2.9%, 11월 2.7%. 경기 상품물가 둔화를 농축수산물 하락 폭 확대와 공업제품 오름폭 축소로 설명."},
+    {"label":"한국은행 2026년 11월 경제전망","url":"https://www.bok.or.kr/portal/bbs/B0000502/view.do?menuNo=200690&nttId=11067101","notes":"한국은행 2026년 11월 전망은 연간 소비자물가 상승률 2026년 2.7%, 2027년 2.4%, 2028년 2.1%. 비용 압력 전이와 수요 압력 확대를 전제하고 지정학적 위험과 글로벌 AI 투자 관련 불확실성을 밝힘. 월별 실측과 연간 전망을 직접 비교하지 말 것."},
+    {"label":"한국은행 금융통화위원회 2026년 11월 26일 통화정책방향","url":"https://www.bok.or.kr/portal/bbs/P0000559/view.do?depth=200690&menuNo=200690&nttId=11067084&programType=newsData&relate=Y","notes":"전국 10월 소비자물가 전년 동월 대비 2.8% 확인. 2027년 연간 전망 2.4%로 이전 전망 2.3%보다 상향. 11월 통화정책방향으로 발표."}
+  ],
+  "chart": {
+    "caption":"전국 소비자물가 상승률 · 2026년 10~11월",
+    "unit":"%, 전년 동월 대비",
+    "points":[{"label":"2026년 10월","value":2.8},{"label":"2026년 11월","value":2.7}],
+    "links":["https://www.korea.kr/briefing/policyBriefingView.do?newsId=156791883","https://www.bok.or.kr/portal/bbs/P0000720/view.do?menuNo=200558&nttId=11067549&pageIndex=1"]
+  }
+}

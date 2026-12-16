@@ -1,0 +1,10 @@
+.youngnews-admin-password
+source-watch/.admin-data/
+source-watch/.watch.lock
+source-watch/__pycache__/
+source-watch/state.json
+source-watch/new-items.jsonl
+source-watch/article-jobs.sqlite3
+article-drafts/
+planning-articles/
+.wrangler/

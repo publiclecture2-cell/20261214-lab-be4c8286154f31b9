@@ -1,0 +1,19 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>관리자 로그인 | 동네일보</title></head>
+<body style="margin:0;background:#f7f4eb;color:#171614;font:16px/1.6 system-ui,sans-serif">
+<main style="max-width:420px;margin:12vh auto;padding:24px"><a href="/" style="color:inherit">동네일보</a><h1>관리자 로그인</h1>
+<form id="login"><label for="password">관리자 비밀번호</label><p><input id="password" type="password" autocomplete="current-password" maxlength="256" required style="font:inherit;width:100%;padding:8px;box-sizing:border-box"></p><button type="submit" style="font:inherit;padding:8px 16px">로그인</button></form><p id="message" role="status"></p></main>
+<script>
+const form=document.querySelector('#login');
+const message=document.querySelector('#message');
+form.addEventListener('submit',async event=>{
+  event.preventDefault();
+  const button=form.querySelector('button');
+  button.disabled=true;
+  try {
+    const response=await fetch('/admin-api/login',{method:'POST',headers:{'Content-Type':'application/json','X-Newsroom-Editor':'1'},body:JSON.stringify({password:document.querySelector('#password').value})});
+    if(response.ok) location.replace('/admin/');
+    else message.textContent=(await response.json()).error;
+  } catch { message.textContent='로그인에 연결할 수 없습니다.'; }
+  finally { button.disabled=false; }
+});
+</script></body></html>
